@@ -41,6 +41,12 @@
      cached image and removes a whole class of "it looks different on my phone". */
   #app{width:100%;max-width:480px;height:100dvh;display:flex;flex-direction:column;position:relative;
     background:url('assets/ui/ui_allt.png') center center/cover no-repeat var(--night)}
+  /* 📱 a touch screen wider than a phone held upright - an iPhone Duo opened (about 890x626, or 626x890 turned), the same phone
+     folded and on its side (678x466), any phone on its side: the game fills the glass instead of standing as a 480px column in
+     the middle. It stops at the notch's and the home bar's side bands (env; both are 0 upright), where the page's own wood shows.
+     Only where game.js found a touch-first screen in the browser (html.touchweb): a narrow desktop window keeps its column,
+     and from 900px up the desktop layout takes over as before. */
+  @media (max-width:899px){html.touchweb #app{max-width:none;width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}}
   /* the installed-app height fix lives at the very bottom of this file - see STANDALONE */
   /* viewport-fit=cover means the app paints under the notch and the home indicator, so every
      edge-touching bar keeps its own content clear of those bands.

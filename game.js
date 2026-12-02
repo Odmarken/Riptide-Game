@@ -4534,6 +4534,10 @@ const IS_TOUCH=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
  ||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1); /* iPadOS pretends to be a Mac */
 SpellFx.quality=IS_TOUCH?.65:1;   /* ✨ phones shed fewer sparks per spell */
 const PHONE=IS_TOUCH&&!window.desktop;   /* 📱 the web game on a phone or tablet: its Settings > Video has Spell effects */
+/* 📱 a touch-first screen in the browser (never the desktop build): style.css lets the phone layout fill it edge to edge where it
+   is wider than a phone held upright - an iPhone Duo opened or on its side - instead of standing as a 480px column in the middle.
+   Asked of the pointer as well as the name, since a large iOS screen may call itself a Mac the way an iPad does */
+if(!window.desktop&&(IS_TOUCH||(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches)))document.documentElement.classList.add('touchweb');
 const ambVol=()=>(!S||S.sound)?(S?S.volAmb:0.5):0;
 const sfxVol=()=>(!S||S.sfx)?(S?S.volSfx:0.55):0;
 function applyVolumes(){
